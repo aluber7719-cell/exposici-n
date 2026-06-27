@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Virtudes Intelectuales y Racionalidad en Educación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0b0e1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1100px;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides-wrapper {
+            position: relative;
+            min-height: 480px;
+        }
+
+        .slide {
+            display: none;
+            padding: 35px 35px 30px 35px;
+            animation: fadeIn 0.4s ease;
+            background: #ffffff;
+            min-height: 400px;
+            -webkit-animation: fadeIn 0.4s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @-webkit-keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #0b1a33;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .slide h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b1a33;
+            margin-bottom: 14px;
+            border-left: 6px solid #2a7de1;
+            padding-left: 18px;
+        }
+
+        .slide p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #1f2a3f;
+            margin-bottom: 12px;
+        }
+
+        .slide ul {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #1f2a3f;
+            margin: 10px 0 14px 28px;
+        }
+
+        .slide li {
+            margin-bottom: 4px;
+        }
+
+        .slide .highlight {
+            background: #eef4ff;
+            padding: 16px 22px;
+            border-radius: 14px;
+            border-left: 6px solid #2a7de1;
+            margin: 14px 0;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #0b1a33;
+        }
+
+        .slide .badge {
+            display: inline-block;
+            background: #2a7de1;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 4px 14px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .slide .slogan {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2a7de1;
+            margin: 4px 0 8px 0;
+        }
+
+        .slide .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 14px 0;
+        }
+
+        .slide .card {
+            background: #f6f9ff;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #e2eaf9;
+        }
+
+        .slide .card h4 {
+            font-size: 1.05rem;
+            color: #0b1a33;
+            margin-bottom: 4px;
+        }
+
+        .slide .card p {
+            font-size: 0.92rem;
+            margin-bottom: 0;
+        }
+
+        .slide table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.92rem;
+        }
+
+        .slide table th {
+            background: #0b1a33;
+            color: #fff;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .slide table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2eaf9;
+            vertical-align: top;
+        }
+
+        .slide table tr:nth-child(even) td {
+            background: #f6f9ff;
+        }
+
+        .slide .referencia {
+            font-size: 0.88rem;
+            color: #2a3d5e;
+            padding: 5px 0;
+            border-bottom: 1px dashed #dce3ef;
+        }
+
+        .slide .numero-pagina {
+            font-size: 0.8rem;
+            color: #8899bb;
+            text-align: right;
+            margin-top: 20px;
+            border-top: 1px solid #e8edf6;
+            padding-top: 12px;
+        }
+
+        .slide .cita-final {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #0b1a33;
+            text-align: center;
+            padding: 14px 10px;
+            border-top: 3px solid #2a7de1;
+            border-bottom: 3px solid #2a7de1;
+            margin: 14px 0;
+        }
+
+        /* ===== NAVEGACIÓN (mejorada para iPad) ===== */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 35px 20px 35px;
+            background: #f6f9ff;
+            border-top: 1px solid #e2eaf9;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-bar .counter {
+            font-size: 1.0rem;
+            font-weight: 600;
+            color: #4a5f82;
+            padding: 6px 0;
+        }
+
+        .nav-bar .btn-group {
+            display: flex;
+            gap: 14px;
+        }
+
+        .nav-bar button {
+            background: #ffffff;
+            border: 2.5px solid #2a7de1;
+            color: #2a7de1;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 58px;
+            min-width: 130px;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-bar button:active {
+            background: #2a7de1;
+            color: #fff;
+            transform: scale(0.96);
+        }
+
+        .nav-bar button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+            background: #f0f3fa;
+            border-color: #b0c4e0;
+            color: #8899bb;
+        }
+
+        .nav-bar button:disabled:active {
+            transform: none;
+            background: #f0f3fa;
+            color: #8899bb;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .slide { padding: 25px 20px 20px 20px; min-height: 340px; }
+            .slide h1 { font-size: 1.8rem; }
+            .slide h2 { font-size: 1.4rem; }
+            .slide .grid-3 { grid-template-columns: 1fr; }
+            .nav-bar { padding: 14px 18px 18px 18px; flex-direction: column; }
+            .nav-bar .btn-group { width: 100%; justify-content: center; gap: 12px; }
+            .nav-bar button { 
+                padding: 16px 28px; 
+                font-size: 1.0rem; 
+                min-height: 60px;
+                min-width: 120px;
+                flex: 1;
+                max-width: 160px;
+            }
+            .slide table { font-size: 0.78rem; }
+            .slide table th, .slide table td { padding: 6px 8px; }
+        }
+
+        @media (max-width: 480px) {
+            .slide h1 { font-size: 1.5rem; }
+            .slide h2 { font-size: 1.2rem; }
+            .slide p, .slide ul { font-size: 0.9rem; }
+            .slide .cita-final { font-size: 1.0rem; padding: 12px 6px; }
+            .slide .slogan { font-size: 1.1rem; }
+            .slide { padding: 18px 14px 16px 14px; min-height: 300px; }
+            .nav-bar button { 
+                padding: 14px 18px; 
+                font-size: 0.9rem; 
+                min-height: 54px;
+                min-width: 90px;
+            }
+            .nav-bar .counter { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    <div class="slides-wrapper">
+
+        <!-- ==================== SLIDE 1: PORTADA ==================== -->
+        <div class="slide active" data-index="0">
+            <span class="badge">Video Expositivo</span>
+            <h1>Virtudes Intelectuales y Racionalidad en Educación</h1>
+            <p style="font-size:1.3rem; font-weight:300; color:#2a3d5e; margin-top:-4px;">Dos pilares para construir pensadores autónomos y críticos</p>
+            <br>
+            <p style="font-size:1.05rem;"><strong>Nombre:</strong> Javier Calle Ballón</p>
+            <p style="font-size:1.05rem;"><strong>Asignatura:</strong> Epistemología de la Investigación</p>
+            <div class="numero-pagina">1 / 8</div>
+        </div>
+
+        <!-- ==================== SLIDE 2: INTRODUCCIÓN ==================== -->
+        <div class="slide" data-index="1">
+            <h2>¿Qué significa educar?</h2>
+            <p>La educación no es solo transmitir información. Su verdadero propósito es formar personas capaces de:</p>
+            <ul>
+                <li><strong>Pensar por sí mismas</strong></li>
+                <li><strong>Cuestionar</strong> lo que aprenden</li>
+                <li>Tomar <strong>decisiones informadas</strong></li>
+            </ul>
+            <div class="highlight">
+                <strong>Dos conceptos clave:</strong><br>
+                1. <strong>Virtudes intelectuales</strong> → El carácter del buen pensador<br>
+                2. <strong>Racionalidad</strong> → La acción de pensar bien
+            </div>
+            <div class="numero-pagina">2 / 8</div>
+        </div>
+
+        <!-- ==================== SLIDE 3: VIRTUDES INTELECTUALES ==================== -->
+        <div class="slide" data-index="2">
+            <h2>Pilar 1: Virtudes Intelectuales</h2>
+            <p><strong>Definición (Baehr, 2015):</strong></p>
+            <div class="highlight">
+                "Rasgos de carácter de un buen pensador o aprendiz. Cualidades que se pueden cultivar con la práctica."
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>🧠 Curiosidad</h4>
+                    <p><span class="slogan">"¡Haz preguntas!"</span></p>
+                    <p style="font-size:0.9rem;">Ejemplo: Arthur Miles y las estrellas.</p>
+                </div>
+                <div class="card">
+                    <h4>🧠 Humildad intelectual</h4>
+                    <p><span class="slogan">"¡Reconoce lo que no sabes!"</span></p>
+                    <p style="font-size:0.9rem;">Ejemplo: Doris Kearns Goodwin corrigiendo errores.</p>
+                </div>
+                <div class="card">
+                    <h4>🧠 Apertura mental</h4>
+                    <p><span class="slogan">"¡Piensa fuera de la caja!"</span></p>
+                    <p style="font-size:0.9rem;">Ejemplo: Abraham Lincoln escuchando a su crítico.</p>
+                </div>
+            </div>
+            <div class="numero-pagina">3 / 8</div>
+        </div>
+
+        <!-- ==================== SLIDE 4: IMPACTO EN EDUCACIÓN ==================== -->
+        <div class="slide" data-index="3">
+            <h2>¿Por qué educar el carácter?</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>📚 Aprendizaje profundo</h4>
+                    <p>Comprenden, no solo memorizan.</p>
+                </div>
+                <div class="card">
+                    <h4>🧭 Autonomía</h4>
+                    <p>Piensan por sí mismos.</p>
+                </div>
+                <div class="card">
+                    <h4>🤝 Diálogo respetuoso</h4>
+                    <p>Valoran el riesgo y la escucha.</p>
+                </div>
+            </div>
+            <p style="font-size:0.9rem; color:#4a5f82; margin-top:6px;">Fuente: Baehr, J. (2015).</p>
+            <div class="numero-pagina">4 / 8</div>
+        </div>
+
+        <!-- ==================== SLIDE 5: RACIONALIDAD ==================== -->
+        <div class="slide" data-index="4">
+            <h2>Pilar 2: Racionalidad</h2>
+            <p><strong>Definición (Moshman, 1990):</strong></p>
+            <div class="highlight">
+                "Uso reflexivo, intencional y apropiado de razones genuinas para generar y justificar creencias."
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>🔄 Reflexiva</h4>
+                    <p>Consciente del propio pensar.</p>
+                </div>
+                <div class="card">
+                    <h4>🎯 Intencional</h4>
+                    <p>Es una elección deliberada.</p>
+                </div>
+                <div class="card">
+                    <h4>⚖️ Basada en razones</h4>
+                    <p>Decisiones con argumentos válidos.</p>
+                </div>
+            </div>
+            <div class="numero-pagina">5 / 8</div>
+        </div>
+
+        <!-- ==================== SLIDE 6: ADOCTRINAMIENTO VS RACIONALIDAD ==================== -->
+        <div class="slide" data-index="5">
+            <h2>Adoctrinamiento vs. Educación Racional</h2>
+            <table>
+                <thead><tr><th>Adoctrinamiento</th><th>Educación racional</th></tr></thead>
+                <tbody>
+                    <tr><td>Impone creencias sin explicación.</td><td>Enseña a dar razones.</td></tr>
+                    <tr><td>Repetir sin comprender.</td><td>Cuestionar y reconstruir.</td></tr>
+                    <tr><td>Estudiantes pasivos.</td><td>Autonomía y reflexión crítica.</td></tr>
+                </tbody>
+            </table>
+            <div class="highlight">
+                "La promoción de la racionalidad no es una imposición ideológica. Es una influencia liberadora." (Moshman, 1990)
+            </div>
+            <div class="numero-pagina">6 / 8</div>
+        </div>
+
+        <!-- ==================== SLIDE 7: SÍNTESIS Y CONCLUSIÓN ==================== -->
+        <div class="slide" data-index="6">
+            <h2>La gran síntesis</h2>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:14px 0;">
+                <div class="card">
+                    <h4>🧠 Virtudes intelectuales</h4>
+                    <p>El <strong>carácter</strong> del buen pensador</p>
+                    <p style="font-size:0.9rem;">Curiosidad · Humildad · Apertura mental</p>
+                </div>
+                <div class="card">
+                    <h4>⚖️ Racionalidad</h4>
+                    <p>La <strong>acción</strong> de pensar bien</p>
+                    <p style="font-size:0.9rem;">Reflexión · Intención · Razones</p>
+                </div>
+            </div>
+            <div class="cita-final">
+                "Un buen pensador no solo sabe pensar bien, sino que cuestiona su propia forma de pensar y está dispuesto a mejorar."
+            </div>
+            <div class="numero-pagina">7 / 8</div>
+        </div>
+
+        <!-- ==================== SLIDE 8: REFERENCIAS ==================== -->
+        <div class="slide" data-index="7">
+            <h2>Referencias</h2>
+            <div style="margin:18px 0;">
+                <p class="referencia"><strong>Baehr, J.</strong> (2015). <em>Educating for intellectual virtues</em>. Loyola Marymount University.</p>
+                <p class="referencia"><strong>Moshman, D.</strong> (1990). Rationality as a goal of education. <em>Educational Psychology Review, 2</em>(4), 335-364.</p>
+                <p class="referencia"><strong>Siegel, H.</strong> (1988). <em>Educating reason</em>. Routledge.</p>
+            </div>
+            <p style="font-size:0.9rem; color:#4a5f82;">Formato APA</p>
+            <div class="numero-pagina">8 / 8</div>
+        </div>
+
+    </div><!-- /slides-wrapper -->
+
+    <!-- ===== BARRA DE NAVEGACIÓN ===== -->
+    <div class="nav-bar">
+        <span class="counter" id="slideCounter">1 / 8</span>
+        <div class="btn-group">
+            <button id="prevBtn">◀ Anterior</button>
+            <button id="nextBtn">Siguiente ▶</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    (function() {
+        // --- Elementos ---
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('slideCounter');
+        let current = 0;
+        const total = slides.length;
+
+        // --- Función para actualizar la diapositiva ---
+        function updateSlide(index) {
+            if (index < 0) index = 0;
+            if (index >= total) index = total - 1;
+            current = index;
+
+            // Mostrar/ocultar diapositivas
+            slides.forEach(function(s, i) {
+                if (i === current) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+
+            // Actualizar contador
+            counter.textContent = (current + 1) + ' / ' + total;
+
+            // Actualizar botones (estado disabled)
+            prevBtn.disabled = (current === 0);
+            nextBtn.disabled = (current === total - 1);
+        }
+
+        // --- Función para ir a una diapositiva específica ---
+        function goTo(index) {
+            if (index < 0) index = 0;
+            if (index >= total) index = total - 1;
+            if (index !== current) {
+                updateSlide(index);
+            }
+        }
+
+        // --- Eventos táctiles y de ratón (combinados para iPad) ---
+        function handlePrev(e) {
+            e.preventDefault();
+            goTo(current - 1);
+        }
+
+        function handleNext(e) {
+            e.preventDefault();
+            goTo(current + 1);
+        }
+
+        // Asignar eventos: click + touchstart (para iPad)
+        prevBtn.addEventListener('click', handlePrev);
+        prevBtn.addEventListener('touchstart', handlePrev, { passive: false });
+
+        nextBtn.addEventListener('click', handleNext);
+        nextBtn.addEventListener('touchstart', handleNext, { passive: false });
+
+        // --- Teclado (flechas) ---
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goTo(current - 1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goTo(current + 1);
+            }
+        });
+
+        // --- Gestos de deslizamiento táctil (swipe) para iPad ---
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const container = document.querySelector('.presentation-container');
+
+        container.addEventListener('touchstart', function(e) {
+            const touch = e.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+        }, { passive: true });
+
+        container.addEventListener('touchend', function(e) {
+            if (touchStartX === 0) return;
+            const touchEnd = e.changedTouches[0];
+            const diffX = touchStartX - touchEnd.clientX;
+            const diffY = touchStartY - touchEnd.clientY;
+            // Solo detectar swipe horizontal (más horizontal que vertical)
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+                if (diffX > 0) {
+                    // Deslizar hacia la izquierda → Siguiente
+                    goTo(current + 1);
+                } else {
+                    // Deslizar hacia la derecha → Anterior
+                    goTo(current - 1);
+                }
+            }
+            touchStartX = 0;
+        }, { passive: true });
+
+        // --- Inicializar ---
+        updateSlide(0);
+    })();
+</script>
+
+</body>
+</html>
